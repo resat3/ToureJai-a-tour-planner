@@ -1,0 +1,28 @@
+<?php
+include 'db.php';
+
+$action = $_GET['action'] ?? '';
+
+if($action == "add"){
+    $trip_id = $_POST['tripId'];
+    $name = $_POST['name'];
+    $amount = $_POST['amount'];
+
+    $conn->query("INSERT INTO expenses(trip_id,name,amount)
+                  VALUES($trip_id,'$name',$amount)");
+}
+
+if($action == "get"){
+    $result = $conn->query("SELECT * FROM expenses");
+    $data = [];
+    while($row = $result->fetch_assoc()){
+        $data[] = $row;
+    }
+    echo json_encode($data);
+}
+
+if($action == "delete"){
+    $id = $_GET['id'];
+    $conn->query("DELETE FROM expenses WHERE id=$id");
+}
+?>

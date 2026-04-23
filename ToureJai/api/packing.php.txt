@@ -1,0 +1,29 @@
+<?php
+include 'db.php';
+
+$action = $_GET['action'] ?? '';
+
+if($action == "add"){
+    $name = $_POST['name'];
+    $conn->query("INSERT INTO packing(name) VALUES('$name')");
+}
+
+if($action == "get"){
+    $result = $conn->query("SELECT * FROM packing");
+    $data = [];
+    while($row = $result->fetch_assoc()){
+        $data[] = $row;
+    }
+    echo json_encode($data);
+}
+
+if($action == "toggle"){
+    $id = $_GET['id'];
+    $conn->query("UPDATE packing SET checked = NOT checked WHERE id=$id");
+}
+
+if($action == "delete"){
+    $id = $_GET['id'];
+    $conn->query("DELETE FROM packing WHERE id=$id");
+}
+?>

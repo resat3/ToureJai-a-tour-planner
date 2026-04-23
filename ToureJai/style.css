@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+}
+
+nav {
+    background: #006a4e;  
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    background: #f42a41;  
+    border-radius: 3px;
+}
+
+nav a.active {
+    background: #f42a41;
+    border-radius: 3px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.page {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    min-height: 500px;
+}
+
+.page.active-page {
+    display: block;
+}
+
+h1 {
+    color: #006a4e;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #f42a41;
+    padding-bottom: 10px;
+}
+
+h2 {
+    color: #006a4e;
+    margin: 20px 0 10px 0;
+}
+
+button {
+    background: #006a4e;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #f42a41;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+}
+
+.trip-card {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+label {
+    font-weight: bold;
+    color: #555;
+    display: block;
+    margin-top: 10px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background: #006a4e;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    flex: 1;
+    border-radius: 5px;
+}
+
+.stat-box p {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.checklist-item {
+    background: #f9f9f9;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.budget-summary {
+    background: #e8f5e9;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+    border-left: 4px solid #006a4e;
+}
+
+.destination {
+    background: #fff3e0;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 3px;
+    border-left: 3px solid #f42a41;
+}
+
+.info-box {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+    border-left: 4px solid #2196f3;
+}

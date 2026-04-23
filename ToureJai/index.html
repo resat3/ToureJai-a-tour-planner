@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToureJai</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a onclick="showPage('home')" id="homeLink" class="active">🏠 Home</a>
+    <a onclick="showPage('trips')" id="tripsLink">✈️ My Trips</a>
+    <a onclick="showPage('addtrip')" id="addtripLink">➕ Add Trip</a>
+    <a onclick="showPage('packing')" id="packingLink">🎒 Packing List</a>
+    <a onclick="showPage('budget')" id="budgetLink">💰 Budget</a>
+</nav>
+
+<div class="container">
+    <div id="homePage" class="page active-page">
+        <h1>ToureJai</h1>
+        <p>Plan your next adventure in beautiful Bangladesh easily!</p>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total Trips</h3>
+                <p id="totalTrips">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Upcoming Trips</h3>
+                <p id="upcomingTrips">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Total Budget</h3>
+                <p id="totalBudget">৳0</p>
+            </div>
+        </div>
+        
+        <h2>📋 Quick Actions</h2>
+        <button onclick="showPage('addtrip')">➕ Plan New Trip</button>
+        <button onclick="showPage('trips')">✈️ View My Trips</button>
+        <button onclick="showPage('packing')">🎒 Packing Checklist</button>
+        
+        <h2>🌟 Popular Destinations in Bangladesh</h2>
+        <div id="popularDestinations">
+            <div class="destination"><strong>🏔️ Cox's Bazar</strong> - World's longest natural sea beach</div>
+            <div class="destination"><strong>🌄 Sylhet</strong> - Beautiful tea gardens & hills</div>
+            <div class="destination"><strong>🏝️ St. Martin's Island</strong> - Only coral island in Bangladesh</div>
+            <div class="destination"><strong>🏯 Sundarbans</strong> - Largest mangrove forest & Royal Bengal Tiger</div>
+            <div class="destination"><strong>⛰️ Bandarban</strong> - Stunning hills & hanging bridge</div>
+        </div>
+        
+        <div class="info-box">
+            <h3>💡 Bangladesh Travel Tips</h3>
+            <ul>
+                <li><strong>Best time to visit:</strong> November to February (Winter season)</li>
+                <li><strong>Currency:</strong> Bangladeshi Taka (৳ BDT)</li>
+                <li><strong>Food to try:</strong> Hilsa fish, Biryani, Fuchka, Roshmalai</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="tripsPage" class="page">
+        <h1>✈️ My Trips</h1>
+        <button onclick="showPage('addtrip')" style="margin-bottom: 15px;">➕ Add New Trip</button>
+        <div id="tripsList"></div>
+    </div>
+
+    <div id="addtripPage" class="page">
+        <h1>➕ Plan a New Trip</h1>
+        <form id="tripForm">
+            <label>Destination *</label>
+            <input type="text" id="destination" required placeholder="e.g., Cox's Bazar">
+            
+            <label>Start Date *</label>
+            <input type="date" id="startDate" required>
+            
+            <label>End Date *</label>
+            <input type="date" id="endDate" required>
+            
+            <label>Budget (৳)</label>
+            <input type="number" id="budget" placeholder="e.g., 5000">
+            
+            <label>Notes</label>
+            <textarea id="notes" rows="3" placeholder="Hotel booking, transport details..."></textarea>
+            
+            <button type="submit">✅ Save Trip</button>
+            <button type="button" onclick="showPage('trips')">Cancel</button>
+        </form>
+    </div>
+
+    <div id="packingPage" class="page">
+        <h1>🎒 Packing Checklist</h1>
+        
+        <h2>Add New Item</h2>
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <input type="text" id="newItem" placeholder="e.g., Passport, Camera" style="flex: 1;">
+            <button onclick="addPackingItem()">Add Item</button>
+        </div>
+        
+        <h2>📋 Checklist</h2>
+        <div id="packingList"></div>
+        
+        <button onclick="clearPackedItems()">Remove Checked Items</button>
+    </div>
+
+    <div id="budgetPage" class="page">
+        <h1>💰 Budget Tracker</h1>
+        
+        <h2>Add Expense</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <select id="tripSelect" style="flex: 1;">
+                <option value="">Select Trip</option>
+            </select>
+            <input type="text" id="expenseName" placeholder="Expense name" style="flex: 1;">
+            <input type="number" id="expenseAmount" placeholder="Amount ৳" style="flex: 1;">
+            <button onclick="addExpense()">Add Expense</button>
+        </div>
+        
+        <div id="budgetSummary" class="budget-summary"></div>
+        
+        <h2>Expense List</h2>
+        <div id="expenseList"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

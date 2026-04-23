@@ -1,0 +1,34 @@
+<?php
+include 'db.php';
+
+$action = $_GET['action'];
+
+if($action == "add"){
+    $destination = $_POST['destination'];
+    $start = $_POST['startDate'];
+    $end = $_POST['endDate'];
+    $budget = $_POST['budget'];
+    $notes = $_POST['notes'];
+
+    $conn->query("INSERT INTO trips(destination,start_date,end_date,budget,notes)
+                  VALUES('$destination','$start','$end','$budget','$notes')");
+
+    echo "success";
+}
+
+if($action == "get"){
+    $result = $conn->query("SELECT * FROM trips");
+    $data = [];
+
+    while($row = $result->fetch_assoc()){
+        $data[] = $row;
+    }
+
+    echo json_encode($data);
+}
+
+if($action == "delete"){
+    $id = $_GET['id'];
+    $conn->query("DELETE FROM trips WHERE id=$id");
+}
+?>
